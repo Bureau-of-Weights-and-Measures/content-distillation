@@ -1,6 +1,6 @@
 {
   "name": "@bureau-of-weights-and-measures/content-distillation",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Deterministic content signal extraction for agentic web environments.",
   "license": "MIT",
   "type": "module",
