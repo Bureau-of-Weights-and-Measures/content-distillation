@@ -1,0 +1,8 @@
+dist/
+target/
+node_modules/
+*.pem
+*.key
+*.onnx
+.venv/
+*.tgz

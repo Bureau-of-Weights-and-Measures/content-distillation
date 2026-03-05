@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>On the Standardisation of Machine-Readable Weight — Bureau of Weights and Measures</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #f5f2eb;
+      --ink: #0f0e0c;
+      --ink-muted: #4a4844;
+      --accent: #b5271a;
+      --rule: #ccc9c0;
+      --mono-bg: #1a1714;
+      --mono-fg: #e8e4da;
+      --font-serif: 'Instrument Serif', Georgia, serif;
+      --font-mono: 'DM Mono', 'Courier New', monospace;
+    }
+
+    html, body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-serif);
+      font-size: 18px;
+      line-height: 1.7;
+    }
+
+    /* ---------- Layout ---------- */
+    .page {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 0 24px 80px;
+    }
+
+    /* ---------- Masthead ---------- */
+    .masthead {
+      border-bottom: 2px solid var(--ink);
+      padding: 32px 0 20px;
+      display: flex;
+      align-items: baseline;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .masthead-wordmark {
+      font-family: var(--font-serif);
+      font-size: 1rem;
+      font-weight: normal;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+
+    .masthead-badge {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      padding: 2px 7px;
+      letter-spacing: 0.04em;
+    }
+
+    /* ---------- Article ---------- */
+    .article-header {
+      padding: 48px 0 32px;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .kicker {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-family: var(--font-serif);
+      font-size: 2.4rem;
+      line-height: 1.2;
+      font-weight: normal;
+      font-style: italic;
+    }
+
+    h2 {
+      font-family: var(--font-serif);
+      font-size: 1.3rem;
+      font-weight: normal;
+      margin: 40px 0 12px;
+    }
+
+    .article-body {
+      padding: 32px 0;
+    }
+
+    p {
+      margin-bottom: 1.2em;
+    }
+
+    ul {
+      margin: 0 0 1.2em 1.5em;
+    }
+
+    li {
+      margin-bottom: 0.4em;
+    }
+
+    code {
+      font-family: var(--font-mono);
+      font-size: 0.85em;
+      background: #e8e4da;
+      padding: 1px 5px;
+    }
+
+    pre {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      background: var(--mono-bg);
+      color: var(--mono-fg);
+      padding: 20px 24px;
+      overflow-x: auto;
+      margin: 0 0 1.2em;
+      border: none;
+    }
+
+    hr {
+      border: none;
+      border-top: 1px solid var(--rule);
+      margin: 40px 0;
+    }
+
+    /* ---------- Controls ---------- */
+    .controls {
+      padding: 32px 0 24px;
+      border-top: 1px solid var(--rule);
+    }
+
+    .btn-distill {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 12px 28px;
+      cursor: pointer;
+      transition: opacity 0.15s;
+    }
+
+    .btn-distill:hover { opacity: 0.88; }
+    .btn-distill:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    /* ---------- Stats bar ---------- */
+    .stats-bar {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+      margin-top: 16px;
+      display: flex;
+      gap: 24px;
+      flex-wrap: wrap;
+      min-height: 1.4em;
+    }
+
+    .stat { display: flex; gap: 6px; }
+    .stat-label { opacity: 0.6; }
+    .stat-value { color: var(--ink); }
+
+    /* ---------- Output panel ---------- */
+    .output-panel {
+      display: none;
+      margin-top: 32px;
+      border-top: 2px solid var(--ink);
+    }
+
+    .output-panel.visible {
+      display: block;
+      animation: fadeIn 0.3s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .output-panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .output-panel-label {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .btn-copy {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      background: none;
+      border: 1px solid var(--rule);
+      color: var(--ink-muted);
+      padding: 5px 12px;
+      cursor: pointer;
+      transition: border-color 0.15s, color 0.15s;
+    }
+
+    .btn-copy:hover { border-color: var(--ink); color: var(--ink); }
+
+    .output-pre {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      line-height: 1.6;
+      background: var(--mono-bg);
+      color: var(--mono-fg);
+      padding: 28px 28px;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    /* ---------- Status row ---------- */
+    .status-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+      margin-bottom: 16px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--rule);
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .dot.on { background: #2d9e5f; }
+
+    .status-sep { opacity: 0.4; }
+
+    /* ---------- Footer ---------- */
+    .footer {
+      border-top: 1px solid var(--rule);
+      padding: 24px 0;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--ink-muted);
+      letter-spacing: 0.04em;
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+
+  <!-- Masthead -->
+  <header class="masthead">
+    <span class="masthead-wordmark">Bureau of Weights and Measures</span>
+    <span class="masthead-badge">@bureau/content-distillation</span>
+  </header>
+
+  <!-- Article -->
+  <article>
+    <header class="article-header">
+      <p class="kicker">Official Bulletin · Vol. I</p>
+      <h1>On the Standardisation of Machine-Readable Weight</h1>
+    </header>
+
+    <div class="article-body">
+
+      <p>The Bureau of Weights and Measures was established to resolve disputes of measure — to assert that a kilogram in London is the same kilogram in Lisbon. We now face a comparable challenge in the age of machine cognition: the web is vast, unruly, and wrapped in layers of markup that confound every agent attempting to read it. The Bureau holds that the weight of a document is its meaning, and meaning should be portable.</p>
+
+      <p>This bulletin describes a new standard for machine-readable content delivery. When a client presents the header <code>Accept: text/markdown</code>, it signals that it is not a human requiring visual rendering — it is an agent requiring substance. Under this standard, the server shall respond in kind, returning clean Markdown stripped of navigation chrome, advertisement scaffolding, and the decorative noise of the presentational web.</p>
+
+      <h2>I. The Anatomy of Noise</h2>
+
+      <p>Consider the average news article: perhaps 800 words of editorial content accompanied by 4,000 tokens of navigation menus, cookie banners, social sharing widgets, related article carousels, and inline advertisement containers. An LLM pipeline consuming this raw must either pay the full token tax or implement its own extraction heuristic — a bespoke, brittle solution multiplied across every site in a corpus.</p>
+
+      <p>The Bureau observes that this problem is best solved once, at the origin. The site that publishes the content is the authority on what constitutes its signal. No third-party proxy can distinguish with greater precision. We therefore specify that distillation occurs at the origin, in the browser's own Service Worker execution context, using a Rust WASM pipeline that runs entirely off the main thread.</p>
+
+      <h2>II. Technical Properties of a Compliant Implementation</h2>
+
+      <p>A compliant content-distillation endpoint shall exhibit the following properties:</p>
+
+      <ul>
+        <li>Responds to <code>Accept: text/markdown</code> with <code>Content-Type: text/markdown; charset=utf-8</code></li>
+        <li>Includes <code>X-Markdown-Tokens</code> header reporting whitespace-split token count</li>
+        <li>Includes <code>X-Conversion-Ms</code> header reporting transformation latency in milliseconds</li>
+        <li>Appends <code>Link: &lt;url&gt;; rel="alternate"; type="text/markdown"</code> to all responses, enabling discovery</li>
+        <li>Performs all transformation in a Worker context — zero long tasks on the main thread</li>
+        <li>Fails open: on any error, the original HTML is returned unmodified</li>
+      </ul>
+
+      <p>The following <code>curl</code> invocation demonstrates a compliant request against a development instance:</p>
+
+<pre>curl https://localhost:8443/examples/basic-page/ \
+  -H "Accept: text/markdown" \
+  --insecure</pre>
+
+      <p>The response shall carry <code>Content-Type: text/markdown</code> and the three <code>X-Markdown-*</code> headers listed above. Human visitors navigating in a browser will observe no change to the page presentation. The transformation is invisible to them and exclusively available to clients that declare their machine nature through the Accept header.</p>
+
+      <p>The Bureau considers this a matter of protocol hygiene. A web that speaks both to humans and to agents — without conflation, without compromise — is a more precisely calibrated web.</p>
+
+      <p>When the Bureau instrument runs its classification pass, it examines the distilled document for actionable elements — calls to action, form triggers, download prompts, navigation anchors. The count of elements crossing the classification threshold is returned as <code>X-Actions</code> in the response headers. An AI agent receiving this header knows immediately whether the page warrants further interaction or is purely informational. The classification runs entirely inside the browser's WebWorker context via onnxruntime-web. No data leaves the origin.</p>
+
+    </div>
+  </article>
+
+  <hr>
+
+  <!-- Controls -->
+  <section class="controls" aria-label="Distillation controls">
+    <div class="status-row">
+      <span class="dot" id="swDot"></span>
+      <span id="swLabel">sw inactive</span>
+      <span class="status-sep">·</span>
+      <span class="dot" id="onnxDot"></span>
+      <span id="onnxLabel">onnx inactive</span>
+    </div>
+    <button class="btn-distill" id="btnDistill">Distill to Markdown</button>
+    <div class="stats-bar" id="statsBar" aria-live="polite"></div>
+  </section>
+
+  <!-- Output panel -->
+  <section class="output-panel" id="outputPanel">
+    <div class="output-panel-header">
+      <span class="output-panel-label">Markdown output</span>
+      <button class="btn-copy" id="btnCopy">Copy</button>
+    </div>
+    <pre class="output-pre" id="outputPre"></pre>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    @bureau/content-distillation v0.2.0 &mdash; Bureau of Weights and Measures
+  </footer>
+
+</div>
+
+<script
+  type="module"
+  src="../../distill.js"
+  data-wasm-url="../../dist/wasm/distill_core_bg.wasm"
+  data-onnx-url="../../models/intent.onnx"
+  data-workers="2"
+  data-debug="true">
+</script>
+
+<script type="module">
+  const btnDistill  = document.getElementById('btnDistill');
+  const statsBar    = document.getElementById('statsBar');
+  const outputPanel = document.getElementById('outputPanel');
+  const outputPre   = document.getElementById('outputPre');
+  const btnCopy     = document.getElementById('btnCopy');
+  const swDot       = document.getElementById('swDot');
+  const swLabel     = document.getElementById('swLabel');
+  const onnxDot     = document.getElementById('onnxDot');
+  const onnxLabel   = document.getElementById('onnxLabel');
+
+  // Update SW status dot after page loads
+  window.addEventListener('load', () => {
+    if (window.Distill?.isServiceWorkerActive) {
+      swDot.className = 'dot on';
+      swLabel.textContent = 'sw active';
+    }
+  });
+
+  // Update ONNX status dot when model is ready
+  window.addEventListener('distill:onnx-ready', () => {
+    onnxDot.className = 'dot on';
+    onnxLabel.textContent = 'onnx ready';
+  });
+
+  btnDistill.addEventListener('click', async () => {
+    btnDistill.disabled = true;
+    btnDistill.textContent = 'Distilling…';
+    statsBar.innerHTML = '';
+
+    try {
+      const result = await window.Distill.transform(document.documentElement.outerHTML);
+
+      statsBar.innerHTML = `
+        <span class="stat"><span class="stat-label">tokens</span><span class="stat-value">${result.tokenCount.toLocaleString()}</span></span>
+        <span class="stat"><span class="stat-label">provider</span><span class="stat-value">${result.provider}</span></span>
+        <span class="stat"><span class="stat-label">latency</span><span class="stat-value">${Math.round(result.latencyMs)} ms</span></span>
+        <span class="stat"><span class="stat-label">actions</span><span class="stat-value">${result.actions}</span></span>
+        <span class="stat"><span class="stat-label">onnx ms</span><span class="stat-value">${result.onnxLatencyMs != null ? Math.round(result.onnxLatencyMs) : '—'}</span></span>
+      `;
+
+      outputPre.textContent = result.output;
+      outputPanel.classList.add('visible');
+    } catch (err) {
+      statsBar.innerHTML = `<span class="stat"><span class="stat-value" style="color:var(--accent)">Error: ${err.message}</span></span>`;
+    } finally {
+      btnDistill.disabled = false;
+      btnDistill.textContent = 'Distill to Markdown';
+    }
+  });
+
+  btnCopy.addEventListener('click', async () => {
+    const text = outputPre.textContent;
+    if (!text) return;
+    try {
+      await navigator.clipboard.writeText(text);
+      const orig = btnCopy.textContent;
+      btnCopy.textContent = 'Copied';
+      setTimeout(() => { btnCopy.textContent = orig; }, 1500);
+    } catch (_) {}
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+{
+  "name": "@bureau-of-weights-and-measures/content-distillation",
+  "version": "0.2.0",
+  "description": "Deterministic content signal extraction for agentic web environments.",
+  "license": "MIT",
+  "type": "module",
+  "main": "./distill.js",
+  "exports": {
+    ".": "./distill.js"
+  },
+  "files": [
+    "dist/wasm/distill_core.js",
+    "dist/wasm/distill_core.d.ts",
+    "dist/wasm/distill_core_bg.wasm",
+    "dist/wasm/distill_core_bg.wasm.d.ts",
+    "distill.js",
+    "distill-worker.js",
+    "distill-sw.js",
+    "models",
+    "README.md"
+  ]
+}

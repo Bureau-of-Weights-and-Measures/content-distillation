@@ -1,0 +1,11 @@
+examples
+specs
+wasm
+.github
+.git
+node_modules
+main.md
+setup.sh
+CLAUDE.md
+*.md
+!README.md
